@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冬季合宿 2026（指宿 12/25〜12/30）</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--sub:#5d6675;--line:#e3e6eb;--acc:#1f6feb;--dist:#0f8a5f;--throw:#c2571a;--duty:#7a4fd1;--hl:#fff7d6;--ok:#1a7f37;--ng:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8ebf0;--sub:#a2aab6;--line:#2e343d;--acc:#5b9dff;--dist:#3fcf97;--throw:#ff9a5c;--duty:#b597ff;--hl:#3a3320;--ok:#4ac26b;--ng:#ff7b72}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px 60px}
+button,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.box h3{font-size:15px;margin:0 0 8px}.box p,.box li{font-size:13.5px;margin:3px 0}.box ul{margin:0;padding-left:18px}
+.muted{color:var(--sub);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:16px 0 6px}h1{font-size:20px;margin:0}header p{margin:2px 0 0;color:var(--sub);font-size:13px}
+.tabs{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--sub);font-size:13.5px;font-weight:700;padding:7px 2px;border-radius:9px}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.sheetbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:12.5px;color:var(--sub)}
+.sbtn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:7px 12px;font-size:13px;white-space:nowrap}
+.sbtn.sm{padding:4px 9px;font-size:12px;margin-top:5px}
+section[hidden]{display:none}
+</style>
+<div class="wrap">
+<header>
+<h1>冬季合宿 2026</h1>
+<p>12月25日（金）〜30日（水）／鹿児島県指宿市</p>
+</header>
+<nav class="tabs" id="tabs">
+<a href="#guide">しおり</a><a href="#sched">日程・献立</a><a href="#clean">掃除当番</a><a href="#shop">買い物</a><a href="#route">行程</a>
+</nav>
+<div class="sheetbar"><span>献立の希望・掃除・買い物のチェックはスプレッドシートに書きます（学校のGoogleアカウントで開く）</span><a class="sbtn" href="https://docs.google.com/spreadsheets/d/14ayClFF-9v9zhMxmRMbhOVYvdV8y6dOjbSyisG7GaQ0/edit#gid=0" target="_blank" rel="noopener">開く</a></div>
+
+<style>
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 4px}
+.days button{scroll-snap-align:start;flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;min-width:64px}
+.days button b{display:block;font-size:15px}
+.days button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.who{display:flex;gap:6px;margin-top:6px}
+.who button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 4px;font-size:13px;cursor:pointer}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayhead{margin:12px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+.dayhead h2{font-size:17px;margin:0}.dayhead span{font-size:12.5px;color:var(--sub)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}.row.now{background:var(--hl)}
+.t{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.main{font-size:14.5px}.sub{font-size:13.5px;margin-top:3px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;color:#fff}
+.tag.d{background:var(--dist)}.tag.th{background:var(--throw)}
+.duty{font-size:12.5px;color:var(--duty);margin-top:3px}
+.mbox{margin-top:5px;border-left:3px solid var(--acc);padding:4px 8px;background:var(--bg);border-radius:0 8px 8px 0;font-size:13.5px}
+.mbox .w{font-size:12px;color:var(--duty)}
+.mbox .pr{margin-top:4px;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:2px 8px;font-size:12px;cursor:pointer}
+.note{background:var(--hl);border-radius:10px;padding:8px 12px;font-size:12.5px;margin:10px 0 0}
+</style>
+<style>
+.kv{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;font-size:13.5px}.kv b{color:var(--sub);font-weight:600}
+.pk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)}
+.pk:first-of-type{border-top:none}.pk input{width:18px;height:18px;margin-top:2px;flex:none}
+.pk.on span{text-decoration:line-through;color:var(--sub)}
+.box h4{font-size:13.5px;margin:10px 0 2px;color:var(--sub)}
+</style>
+<section id="guide" hidden>
+<div class="box" style="border-color:var(--acc)">
+<h3>事前ミーティング資料</h3>
+<p>冬の走り込みと技術練習で、春のシーズンに向けた土台をつくる5泊6日の合宿です。食事は自分たちで作り、掃除も当番制で行います。自分で考えて動く合宿にしよう。</p>
+</div>
+<div class="box">
+<h3>合宿の概要</h3>
+<div class="kv">
+<b>期間</b><span>12月25日（金）〜30日（水）5泊6日</span>
+<b>場所</b><span>鹿児島県指宿市</span>
+<b>練習会場</b><span>指宿市営陸上競技場（宿から車で約15分）</span>
+<b>宿</b><span>12/25〜27泊：新小田宅／12/28〜29泊：MINATO37</span>
+<b>参加者</b><span>生徒6名、引率 新小田先生</span>
+<b>移動</b><span>自家用車（トヨタ ノア）、運転は新小田先生</span>
+<b>合同練習</b><span>長距離・マネージャー：鹿児島高校／投擲：肥後コーチ（鹿児島高校の投擲と合同の日あり）</span>
+</div>
+</div>
+<div class="box">
+<h3>全体の日程</h3>
+<div class="kv">
+<b>12/25（金）</b><span>6:30 学校集合、7:00 出発。15:50 新小田宅着、買い出し①、全員でカレー作り</span>
+<b>12/26（土）</b><span>練習日</span>
+<b>12/27（日）</b><span>練習日</span>
+<b>12/28（月）</b><span>練習日。朝食後に新小田宅を全員で掃除、夕方に買い出し②、MINATO37へ</span>
+<b>12/29（火）</b><span>練習日。昼食は全員で開花亭（谷山）、夜は合宿のふり返り</span>
+<b>12/30（水）</b><span>7:00 全員で掃除、7:40 集合、8:00 出発。16:50 学校着・解散</span>
+</div>
+<p class="muted" style="margin-top:6px">時刻ごとの予定と献立は「日程・献立」タブ。起床・就寝、投擲の練習時間は仮です。</p>
+</div>
+<div class="box">
+<h3>生活のきまり・健康と安全</h3>
+<h4>健康</h4>
+<ul><li>毎朝、起きたら体温を測って報告する。</li><li>痛み、熱っぽさ、食欲がないときは、練習前に必ず言う。</li><li>持病や普段飲んでいる薬がある人は、合宿前に新小田先生に伝えておく。</li><li>食事は残さず食べる。水分もこまめにとる。</li></ul>
+<h4>生活</h4>
+<ul><li>集合時刻の5分前には準備を終えておく。</li><li>22:00に就寝。夜更かしはしない。</li><li>一人で宿の外に出ない。出るときは必ず新小田先生に言う。</li><li>新小田宅もMINATO37も他の人の場所。大きな声や迷惑になることはしない。</li><li>掃除当番は必ず守る（「掃除当番」タブ）。</li></ul>
+<h4>移動中</h4>
+<ul><li>車内では必ずシートベルトをしめる。</li><li>往復とも約8時間50分。約2時間ごとに休憩する。</li><li>運転中の先生にはどんどん話しかけてください（眠気防止）。</li><li>助手席は区間ごとのローテーション（「行程」タブ）。助手席の人はナビゲーションの補助と、「人生で一番面白かった話」をする係。</li></ul>
+</div>
+<div class="box">
+<h3>持ち物チェックリスト</h3>
+<p>洗濯はコインランドリーでできます（休養の時間に）。洗濯代の小銭を持ってこよう。</p>
+<p class="muted">チェックはこのスマホだけに残ります（自分用）。持ち物には名前を書いておこう。</p>
+<div id="packList"></div>
+</div>
+<div class="box">
+<h3>提出物・費用・集合</h3>
+<ul>
+<li>参加承諾書（保護者の署名）：締め切りは新小田先生から連絡します。</li>
+<li>献立の変更の提案（ある人だけ）：12月20日まで。スプレッドシートの「日程・献立」の「献立の変更の希望」に書く。</li>
+<li>費用：生徒1人あたり14,250円。交通費は学校が負担します。</li>
+<li>当日の集合：12月25日（金）6:30 学校。体調が悪いときは前日までに新小田先生に連絡する。</li>
+</ul>
+</div>
+</section>
+
+<section id="sched" hidden>
+<div class="note">※起床・就寝、投擲の練習時間は仮です。変わったときはこのページを更新します。</div>
+<div class="days" id="days"></div>
+<div class="who" id="who">
+<button data-w="all" aria-pressed="true">全部</button>
+<button data-w="dist" aria-pressed="false">長距離・マネージャー</button>
+<button data-w="throw" aria-pressed="false">投擲</button>
+</div>
+<div class="dayhead"><h2 id="dtitle"></h2><span id="dplace"></span></div>
+<div class="list" id="list"></div>
+<div class="box" style="border-color:var(--acc)">
+<h3>献立は「案」です。変えたいところを提案してください</h3>
+<p>スプレッドシートの「日程・献立」で、変えたい食事の行の「献立の変更の希望」に<b>名前と内容</b>を書いてください。締め切りは<b>12月20日</b>。材料・予算・練習後でも作れるかも考えて提案しよう。新小田先生が決めます。</p>
+<a class="sbtn" href="https://docs.google.com/spreadsheets/d/14ayClFF-9v9zhMxmRMbhOVYvdV8y6dOjbSyisG7GaQ0/edit#gid=1" target="_blank" rel="noopener">献立の希望を書く</a>
+</div>
+
+<div class="box">
+<h3>班と宿</h3>
+<ul>
+<li>A班：佐々木・松本　B班：東・領家　C班：益成・柳田</li>
+<li>12/25〜27泊：新小田宅</li>
+<li>12/28〜29泊：MINATO37</li>
+<li>練習会場：指宿市営陸上競技場（宿から車で約15分）</li>
+<li>長距離は鹿児島高校と合同練習。投擲は肥後コーチが指導します。</li>
+</ul>
+</div>
+<div class="box">
+<h3>生活のきまり</h3>
+<ul>
+<li>朝は体温を測って報告。体調が悪いときはすぐに言う。</li>
+<li>集合時刻の5分前には準備を終えておく。</li>
+<li>掃除当番は必ず守る（「掃除当番」タブ）。</li>
+</ul>
+</div>
+</section>
+
+<style>
+.meal{display:grid;grid-template-columns:28px 1fr;gap:6px;font-size:13.5px;padding:3px 0}.meal b{color:var(--sub)}
+.mday{margin-top:12px}.mday h3{font-size:15px;margin:0 0 6px}
+.mrow{border-top:1px solid var(--line);padding:8px 0}.mrow:first-of-type{border-top:none}
+.mrow .h{display:flex;gap:8px;align-items:baseline}.mrow .k{font-weight:700;color:var(--sub);width:22px;flex:none}
+.mrow .w{font-size:12px;color:var(--duty);white-space:nowrap}
+.req{margin:6px 0 0 30px;background:var(--bg);border-radius:8px;padding:6px 8px;font-size:13px}
+.st{font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px}
+.st.wait{background:var(--line)}.st.ok{background:var(--ok);color:#fff}.st.ng{background:var(--ng);color:#fff}
+.own{display:inline-flex;gap:4px;margin-left:6px}
+.own button,.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 8px;font-size:12.5px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;padding:8px 14px;font-size:14px}
+form.f{display:grid;gap:8px}form.f select,form.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px}
+.msg{font-size:12.5px;color:var(--ok)}
+</style>
+
+
+<style>
+table.cl{width:100%;border-collapse:collapse;font-size:13px}
+table.cl th,table.cl td{border-bottom:1px solid var(--line);padding:7px 3px;text-align:center;vertical-align:top}
+table.cl th{color:var(--sub);font-weight:600;font-size:12px}
+table.cl td:first-child{text-align:left;white-space:nowrap;font-weight:700}
+table.cl .all td{font-size:12px;color:var(--duty);text-align:left;font-weight:400}
+.cell b{display:block;font-size:14px}
+.cell button{margin-top:4px;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:3px 6px;font-size:12px;cursor:pointer;width:100%}
+.cell button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.cell .chk{font-size:11.5px;margin-top:3px;color:var(--sub)}.cell .chk.on{color:var(--ok);font-weight:700}
+.must{color:var(--ng);font-weight:700}
+</style>
+<section id="clean" hidden>
+<div class="box">
+<h3>掃除当番 <span class="must">必ず守ること</span></h3>
+<p class="muted">終わったらスプレッドシートの「掃除当番」で「済」にチェックを入れて、新小田先生に報告。先生が確認すると「確認」にチェックが入ります。</p>
+<p><a class="sbtn" href="https://docs.google.com/spreadsheets/d/14ayClFF-9v9zhMxmRMbhOVYvdV8y6dOjbSyisG7GaQ0/edit#gid=2" target="_blank" rel="noopener">掃除のチェックをつける</a></p>
+<table class="cl" id="cleanTbl"></table>
+</div>
+<div class="box">
+<h3>ルール</h3>
+<ul>
+<li>決められた時間に必ず行う。食器・台所＝朝食後と夕食後すぐ／風呂・洗面・トイレ＝全員の入浴後／部屋・ゴミ＝就寝前（分別してまとめる）</li>
+<li>終わったら新小田先生に報告し、確認を受ける。確認が済むまで終わりにしない。</li>
+<li>できない事情があるときは、自分で交代を頼み、必ず新小田先生に伝える。</li>
+<li>借りている家と施設なので、来たときよりきれいにして返す。</li>
+</ul>
+<p class="muted">班：A班 佐々木・松本／B班 東・領家／C班 益成・柳田</p>
+</div>
+</section>
+
+<style>
+.shopg h3{display:flex;justify-content:space-between}
+.it{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:13.5px}
+.it:first-of-type{border-top:none}
+.it input{width:20px;height:20px}
+.it.done .n{text-decoration:line-through;color:var(--sub)}
+.it .u{font-size:12px;color:var(--sub)}
+.it .q{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section id="shop" hidden>
+<div class="box">
+<h3>買い物の目安</h3>
+<p>買い出し①（12/25 到着後）と②（12/28 MINATO37に入る前）。買ったものはスプレッドシートの「買い物」で「購入済」にチェックを入れて、金額を書いてください。</p>
+<p><a class="sbtn" href="https://docs.google.com/spreadsheets/d/14ayClFF-9v9zhMxmRMbhOVYvdV8y6dOjbSyisG7GaQ0/edit#gid=3" target="_blank" rel="noopener">買い物のチェックをつける</a></p>
+<p class="muted">目安合計 約41,900円＋29日昼の外食 13,500円（黒豚ロースかつランチ2,250円×生徒6名。新小田先生は別会計）＝約55,400円（予算72,000円）</p>
+</div>
+<div id="shopList"></div>
+</section>
+
+<style>
+.leg{display:grid;grid-template-columns:96px 1fr;gap:6px;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)}
+.leg:first-of-type{border-top:none}.seat{font-size:12px;color:var(--duty)}.leg b{font-variant-numeric:tabular-nums}
+</style>
+<section id="route" hidden>
+<div class="box">
+<h3>往路 12/25（金）</h3>
+<div class="leg"><b>6:30</b><span>学校集合・健康観察</span></div>
+<div class="leg"><b>7:00</b><span>学校出発</span></div>
+<div class="leg"><b>9:20〜9:35</b><span>壇之浦PA（休憩）<br><span class="seat">ここまでの助手席：松本</span></span></div>
+<div class="leg"><b>11:15〜11:45</b><span>広川SA（昼食・各自の弁当）<br><span class="seat">ここまでの助手席：佐々木</span></span></div>
+<div class="leg"><b>12:50〜13:00</b><span>宮原SA（休憩）<br><span class="seat">ここまでの助手席：益成</span></span></div>
+<div class="leg"><b>15:50</b><span>新小田宅 着<br><span class="seat">ここまでの助手席：領家</span></span></div>
+</div>
+<div class="box">
+<h3>復路 12/30（水）</h3>
+<div class="leg"><b>7:40</b><span>集合・点呼</span></div>
+<div class="leg"><b>8:00</b><span>MINATO37 出発</span></div>
+<div class="leg"><b>10:50〜11:00</b><span>宮原SA（休憩）<br><span class="seat">ここまでの助手席：東</span></span></div>
+<div class="leg"><b>12:05〜12:35</b><span>広川SA（昼食・おにぎり）<br><span class="seat">ここまでの助手席：柳田</span></span></div>
+<div class="leg"><b>14:15〜14:25</b><span>壇之浦PA（休憩）<br><span class="seat">ここまでの助手席：松本</span></span></div>
+<div class="leg"><b>16:50</b><span>学校 着・解散<br><span class="seat">ここまでの助手席：佐々木</span></span></div>
+</div>
+<div class="box">
+<h3>助手席ローテーション</h3>
+<p>区間ごとに交代します。助手席の係は2つ。</p>
+<ul><li>ナビゲーションの補助（分かれ道・出口・休憩場所を先生に伝える）</li><li>「人生で一番面白かった話」をする（運転中の先生の眠気防止。考えておくこと）</li></ul>
+<p class="muted">往路：松本 → 佐々木 → 益成 → 領家／復路：東 → 柳田 → 松本 → 佐々木。後ろの席の人もどんどん話しかけてOK。</p>
+</div>
+<div class="box">
+<h3>移動について</h3>
+<ul>
+<li>自家用車（トヨタ ノア）で移動。運転は新小田先生。</li>
+<li>高速道路：中国道（美祢IC〜下関IC）・関門橋・九州道（門司IC〜鹿児島北IC）</li>
+<li>約2時間ごとに休憩します。車内ではシートベルトを必ず着用。</li>
+<li>到着時刻は道路状況で前後します。</li>
+</ul>
+</div>
+</section>
+</div>
+
+<script>
+const D=[
+{k:"d25",md:"12/25",wd:"金",place:"移動日 → 新小田宅",ev:[
+["6:30","学校集合・健康観察"],["7:00","学校出発"],["11:15","昼食（各自の弁当）広川SA"],["15:50","新小田宅着・荷物整理"],["16:15","買い出し①（全員）"],["17:00","夕食づくり（全員でカレー）","","","調理：全員"],["18:30","夕食"],["19:15","片付け・ミーティング","","","食器・台所：B班"],["20:00","入浴・自由時間","","","風呂・洗面・トイレ：C班"],["21:30","部屋の片付け・ゴミまとめ","","","部屋・ゴミ：A班"],["22:00","就寝"]],
+meals:[["朝","各自、自宅で"],["昼","各自持参の弁当"],["夕","カレーライス・グリーンサラダ・ヨーグルト（全員）"]]},
+{k:"d26",md:"12/26",wd:"土",place:"新小田宅",ev:"std",duty:{cook1:"A班",dish1:"C班",cook2:"B班",dish2:"C班",bath:"A班",room:"B班"},
+meals:[["朝","ごはん・豆腐とわかめの味噌汁・目玉焼き・納豆・バナナ（A班）"],["昼","おにぎり2個・ゆで卵・みかん"],["夕","鶏の照り焼き・千切りキャベツ・豚汁・ごはん（B班）"]]},
+{k:"d27",md:"12/27",wd:"日",place:"新小田宅",ev:"std",duty:{cook1:"C班",dish1:"B班",cook2:"A班",dish2:"B班",bath:"A班",room:"C班"},
+meals:[["朝","ごはん・味噌汁・焼き鮭・納豆・ヨーグルト（C班）"],["昼","おにぎり2個・ゆで卵・みかん"],["夕","鶏ちゃんこ鍋（つくね入り）・ごはん・しめのうどん（A班）"]]},
+{k:"d28",md:"12/28",wd:"月",place:"新小田宅 → MINATO37",ev:[
+["5:30","起床・体温測定"],["5:45","","出発（車）"],["6:00","","朝練習（鹿児島高校と合同）〜7:30","体操・ストレッチ（宿）"],["8:00","朝食・昼のおにぎり作り","7:45 帰宿","","調理：B班"],["8:40","全員で新小田宅の掃除・荷物の積み込み","","","食器・台所：A班"],["9:15","","休養・学習（競技場で待機）","投擲練習（肥後コーチ）〜12:00 ※仮"],["12:00","昼食（おにぎり）"],["13:00","休養"],["14:30","","午後練習（鹿児島高校と合同）〜16:30","午後は調整中"],["16:45","買い出し②（全員）"],["17:15","MINATO37にチェックイン"],["17:30","入浴（順番に）"],["18:30","夕食","","","調理：C班"],["19:30","片付け・ミーティング（翌日の確認）","","","食器・台所：A班"],["20:00","学習・自由時間","","","風呂・洗面・トイレ：B班"],["21:30","部屋の片付け・ゴミまとめ","","","部屋・ゴミ：C班"],["22:00","就寝"]],
+meals:[["朝","ごはん・味噌汁・卵焼き・ウインナー・バナナ（B班）"],["昼","おにぎり2個・ゆで卵・みかん"],["夕","豚の生姜焼き・千切りキャベツ・トマト・わかめスープ・ごはん（C班）"]]},
+{k:"d29",md:"12/29",wd:"火",place:"MINATO37／昼は谷山",ev:[
+["5:30","起床・体温測定"],["5:45","","出発（車）"],["6:00","","朝練習（鹿児島高校と合同）〜7:30","体操・ストレッチ（宿）"],["8:00","朝食","7:45 帰宿","","調理：A班"],["8:40","","休養・洗濯・学習","出発（車）","食器・台所：C班"],["9:00","","","投擲練習（肥後コーチ）〜10:45 ※短縮・仮"],["10:45","開花亭へ出発（宿→競技場→谷山、車で約1時間）","宿から乗車","競技場から乗車"],["11:45","昼食（鹿児島とんかつ開花亭 谷山本店）"],["13:00","MINATO37へ戻る（14:00ごろ着）","","午後は調整中"],["14:15","","宿を出発"],["14:30","","午後練習（鹿児島高校と合同）〜16:30"],["17:00","入浴（順番に）","16:45 帰宿"],["18:00","夕食","","","調理：B班"],["19:00","片付け・ミーティング（合宿のふり返り）","","","食器・台所：C班"],["20:00","荷造り・自由時間","","","風呂・洗面・トイレ：B班"],["21:30","部屋の片付け・ゴミまとめ","","","部屋・ゴミ：A班"],["22:00","就寝"]],
+meals:[["朝","ごはん・味噌汁・目玉焼き・ハム・ヨーグルト（A班）"],["昼","外食：鹿児島とんかつ開花亭（谷山本店）【六白黒豚】黒豚ロースかつランチ（130g）2,250円"],["夕","ミートソーススパゲッティ・ブロッコリーサラダ・コンソメスープ・みかん（B班）"]]},
+{k:"d30",md:"12/30",wd:"水",place:"MINATO37 → 学校",ev:[
+["5:45","起床・体温測定"],["6:00","朝食・おにぎり作り","","","調理：C班"],["6:30","朝食"],["7:00","全員で退出前の掃除・荷物の積み込み","","","食器・台所：A班／風呂：C班／部屋・ゴミ：B班"],["7:40","集合・点呼"],["8:00","MINATO37 出発"],["12:05","昼食（おにぎり）広川SA"],["16:50","学校着・解散"]],
+meals:[["朝","ごはん・味噌汁・卵焼き・納豆・バナナ（C班）"],["昼","おにぎり2個・お茶（広川SA）"],["夕","各自、自宅で"]]}
+];
+function std(u){return[
+["5:30","起床・体温測定"],["5:45","","出発（車）"],["6:00","","朝練習（鹿児島高校と合同）〜7:30","体操・ストレッチ（宿）"],["8:00","朝食・昼のおにぎり作り","7:45 帰宿","","調理："+u.cook1],["8:40","","休養・洗濯・学習","出発（車）","食器・台所："+u.dish1],["9:00","","","投擲練習（肥後コーチ）〜12:00 ※仮"],["12:00","昼食（おにぎり）","宿で","競技場で"],["13:00","休養・昼寝","","12:30 帰宿"],["14:15","","出発（車）","午後は調整中"],["14:30","","午後練習（鹿児島高校と合同）〜16:30"],["17:00","入浴（順番に）","16:45 帰宿"],["18:00","夕食","","","調理："+u.cook2],["19:00","片付け・ミーティング（翌日の確認）","","","食器・台所："+u.dish2],["20:00","学習・自由時間","","","風呂・洗面・トイレ："+u.bath],["21:30","部屋の片付け・ゴミまとめ","","","部屋・ゴミ："+u.room],["22:00","就寝"]]}
+D.forEach(d=>{if(d.ev==="std")d.ev=std(d.duty)});
+
+const MENU=[
+["12/25（金）",[["朝","各自、自宅で","―"],["昼","各自持参の弁当","―"],["夕","カレーライス・グリーンサラダ・ヨーグルト","全員"]]],
+["12/26（土）",[["朝","ごはん・豆腐とわかめの味噌汁・目玉焼き・納豆・バナナ","A班"],["昼","おにぎり2個（鮭・梅・昆布）・ゆで卵・みかん","A班"],["夕","鶏の照り焼き・千切りキャベツ・豚汁・ごはん","B班"]]],
+["12/27（日）",[["朝","ごはん・味噌汁・焼き鮭・納豆・ヨーグルト","C班"],["昼","おにぎり2個・ゆで卵・みかん","C班"],["夕","鶏ちゃんこ鍋（つくね入り）・ごはん・しめのうどん","A班"]]],
+["12/28（月）",[["朝","ごはん・味噌汁・卵焼き・ウインナー・バナナ","B班"],["昼","おにぎり2個・ゆで卵・みかん","B班"],["夕","豚の生姜焼き・千切りキャベツ・トマト・わかめスープ・ごはん","C班"]]],
+["12/29（火）",[["朝","ごはん・味噌汁・目玉焼き・ハム・ヨーグルト","A班"],["昼","外食：鹿児島とんかつ開花亭（谷山本店）【六白黒豚】黒豚ロースかつランチ（130g）2,250円","―"],["夕","ミートソーススパゲッティ・ブロッコリーサラダ・コンソメスープ・みかん","B班"]]],
+["12/30（水）",[["朝","ごはん・味噌汁・卵焼き・納豆・バナナ","C班"],["昼","おにぎり2個・お茶（広川SA）","C班"]]]
+];
+const CLEAN=[["12/25（金）","B","C","A",""],["12/26（土）","C","A","B",""],["12/27（日）","B","A","C",""],["12/28（月）","A","B","C","朝食後、新小田宅を出る前に全員で掃除"],["12/29（火）","C","B","A",""],["12/30（水）","A","C","B","7:00〜7:40 退出前に全員で掃除・ゴミの持ち帰り準備"]];
+const TASKS=["食器・台所","風呂・洗面・トイレ","部屋・ゴミ"];
+const SHOP=[["①12/25", "s1", "米（10kg）", "1", "袋", "ごはん・おにぎり"], ["①12/25", "s2", "豚こま切れ肉", "1.5", "kg", "カレー・豚汁"], ["①12/25", "s3", "鶏もも肉", "3.1", "kg", "照り焼き・ちゃんこ鍋"], ["①12/25", "s4", "鶏ひき肉", "0.5", "kg", "鍋のつくね"], ["①12/25", "s5", "塩鮭（切り身）", "7", "切", "27日朝"], ["①12/25", "s6", "ウインナー", "2", "袋", "28日朝"], ["①12/25", "s7", "卵（10個入り）", "5", "パック", "朝食・ゆで卵"], ["①12/25", "s8", "納豆（3個入り）", "5", "パック", "朝食"], ["①12/25", "s9", "豆腐", "6", "丁", "味噌汁・豚汁・鍋"], ["①12/25", "s10", "じゃがいも", "1", "袋", "カレー"], ["①12/25", "s11", "にんじん", "2", "袋", "カレー・豚汁・鍋・ミートソース"], ["①12/25", "s12", "玉ねぎ", "1", "袋", "カレー・豚汁"], ["①12/25", "s13", "キャベツ", "1", "玉", "26日夕"], ["①12/25", "s14", "レタス", "1", "玉", "25日夕サラダ"], ["①12/25", "s15", "トマト", "3", "個", "25日夕サラダ"], ["①12/25", "s16", "きゅうり", "3", "本", "25日夕サラダ"], ["①12/25", "s17", "大根", "1", "本", "豚汁・鍋"], ["①12/25", "s18", "ごぼう", "1", "本", "豚汁"], ["①12/25", "s19", "こんにゃく", "1", "枚", "豚汁"], ["①12/25", "s20", "白菜", "1", "玉", "鍋"], ["①12/25", "s21", "えのき", "2", "袋", "鍋"], ["①12/25", "s22", "しいたけ", "1", "パック", "鍋"], ["①12/25", "s23", "長ねぎ", "2", "束", "味噌汁・鍋"], ["①12/25", "s24", "ちゃんこ鍋つゆ", "2", "袋", "鍋"], ["①12/25", "s25", "うどん（ゆで）", "7", "玉", "鍋のしめ"], ["①12/25", "s26", "カレールー", "2", "箱", "カレー"], ["①12/25", "s27", "乾燥わかめ", "1", "袋", "味噌汁・スープ"], ["①12/25", "s28", "みそ", "1", "個", "味噌汁・豚汁"], ["①12/25", "s29", "バナナ", "3", "房", "朝食"], ["①12/25", "s30", "みかん", "1", "袋", "昼食"], ["①12/25", "s31", "ヨーグルト（4個入り）", "4", "パック", "25日夕・27日朝"], ["①12/25", "s32", "鮭フレーク", "2", "瓶", "おにぎり"], ["①12/25", "s33", "梅干し", "1", "パック", "おにぎり"], ["①12/25", "s34", "塩昆布", "1", "袋", "おにぎり"], ["①12/25", "s35", "焼きのり（全形10枚）", "3", "袋", "おにぎり"], ["①12/25", "s36", "しょうゆ", "1", "本", "調味料"], ["①12/25", "s37", "みりん", "1", "本", "調味料"], ["①12/25", "s38", "砂糖", "1", "袋", "調味料"], ["①12/25", "s39", "塩", "1", "袋", "調味料・おにぎり"], ["①12/25", "s40", "こしょう", "1", "個", "調味料"], ["①12/25", "s41", "サラダ油", "1", "本", "調味料"], ["①12/25", "s42", "マヨネーズ", "1", "本", "サラダ"], ["①12/25", "s43", "ドレッシング", "1", "本", "サラダ"], ["①12/25", "s44", "顆粒だし", "1", "袋", "味噌汁"], ["①12/25", "s45", "ケチャップ", "1", "本", "ミートソース"], ["①12/25", "s46", "麦茶パック", "1", "袋", "飲み物"], ["①12/25", "s47", "ラップ", "1", "本", "家にあれば不要"], ["①12/25", "s48", "アルミホイル", "1", "本", "家にあれば不要"], ["①12/25", "s49", "キッチンペーパー", "1", "パック", "家にあれば不要"], ["①12/25", "s50", "ゴミ袋", "1", "パック", "家にあれば不要"], ["②12/28", "s51", "米（5kg）", "1", "袋", "ごはん・おにぎり"], ["②12/28", "s52", "豚ロース（生姜焼き用）", "1.4", "kg", "28日夕"], ["②12/28", "s53", "合いびき肉", "1", "kg", "ミートソース"], ["②12/28", "s54", "生姜焼きのたれ", "1", "本", "28日夕"], ["②12/28", "s55", "キャベツ", "1", "玉", "28日夕・スープ"], ["②12/28", "s56", "トマト", "3", "個", "28日夕"], ["②12/28", "s57", "玉ねぎ", "1", "袋", "生姜焼き・ミートソース"], ["②12/28", "s58", "ブロッコリー", "2", "株", "29日夕サラダ"], ["②12/28", "s59", "スパゲッティ（1kg）", "2", "袋", "29日夕"], ["②12/28", "s60", "カットトマト缶", "3", "缶", "ミートソース"], ["②12/28", "s61", "コンソメ", "1", "箱", "ミートソース・スープ"], ["②12/28", "s62", "粉チーズ", "1", "個", "29日夕"], ["②12/28", "s63", "卵（10個入り）", "3", "パック", "朝食"], ["②12/28", "s64", "ハム", "2", "パック", "29日朝"], ["②12/28", "s65", "納豆（3個入り）", "3", "パック", "30日朝"], ["②12/28", "s66", "ウインナー", "1", "袋", "スープ"], ["②12/28", "s67", "豆腐", "2", "丁", "味噌汁"], ["②12/28", "s68", "長ねぎ", "1", "束", "味噌汁"], ["②12/28", "s69", "ヨーグルト（4個入り）", "2", "パック", "29日朝"], ["②12/28", "s70", "バナナ", "2", "房", "30日朝"], ["②12/28", "s71", "みかん", "1", "袋", "29日夕"], ["②12/28", "s72", "焼きのり（全形10枚）", "2", "袋", "おにぎり"]];
+
+let cur=0,who="all";
+try{const w=localStorage.getItem("camp-who");if(w)who=w}catch(e){}
+const SHEET="https://docs.google.com/spreadsheets/d/14ayClFF-9v9zhMxmRMbhOVYvdV8y6dOjbSyisG7GaQ0/edit";
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function mins(t){const[a,b]=t.split(":").map(Number);return a*60+b}
+
+/* tabs */
+const TABS=["guide","sched","clean","shop","route"];
+function route(){let h=location.hash.slice(1);const di=D.findIndex(d=>d.k===h);if(di>=0){cur=di;h="sched"}if(!TABS.includes(h))h=(ti>=0?"sched":"guide");
+TABS.forEach(t=>{$(t).hidden=t!==h});document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+h?"page":"false"));if(h==="sched")renderSched()}
+window.addEventListener("hashchange",route);
+
+/* schedule */
+const now=new Date();
+const ti=(now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()>=25&&now.getDate()<=30)?now.getDate()-25:-1;
+if(ti>=0)cur=ti;
+D.forEach((d,i)=>{const b=document.createElement("button");b.innerHTML=`<b>${d.md}</b>${d.wd}${i===ti?"・今日":""}`;b.onclick=()=>{cur=i;renderSched()};$("days").appendChild(b)});
+document.querySelectorAll("#who button").forEach(b=>b.onclick=()=>{who=b.dataset.w;try{localStorage.setItem("camp-who",who)}catch(e){}renderSched()});
+function renderSched(){
+  [...$("days").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+  document.querySelectorAll("#who button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===who));
+  const d=D[cur];$("dtitle").textContent=`${d.md}（${d.wd}）`;$("dplace").textContent=d.place;
+  let ni=-1;if(cur===ti){const n=now.getHours()*60+now.getMinutes();d.ev.forEach((e,i)=>{if(mins(e[0])<=n)ni=i})}
+  const mealAt={};const seen={};
+  d.ev.forEach((e,i)=>{const a=e[1]||"";const m=a.startsWith("朝食")?"朝":a.startsWith("昼食")?"昼":(a.startsWith("夕食")&&!a.startsWith("夕食づくり"))?"夕":"";if(m&&!seen[m]){seen[m]=1;mealAt[i]=m}});
+  const out=[];
+  d.ev.forEach((e,i)=>{const[t,all,dist,thr,duty]=[e[0],e[1]||"",e[2]||"",e[3]||"",e[4]||""];const p=[];
+    if(all)p.push(`<div class="main">${esc(all)}</div>`);
+    if(dist&&(who==="all"||who==="dist"))p.push(`<div class="${all?"sub":"main"}"><span class="tag d">長距離・マネージャー</span>${esc(dist)}</div>`);
+    if(thr&&(who==="all"||who==="throw"))p.push(`<div class="${all||(dist&&who==="all")?"sub":"main"}"><span class="tag th">投擲</span>${esc(thr)}</div>`);
+    if(!p.length)return;if(duty)p.push(`<div class="duty">当番 ${esc(duty)}</div>`);
+    const mk=mealAt[i];if(mk)p.push(mealHtml(cur,mk));
+    out.push(`<div class="row${i===ni?" now":""}"><div class="t">${t}</div><div>${p.join("")}</div></div>`)});
+  $("list").innerHTML=out.join("");
+}
+
+/* menu */
+function mealHtml(di,k){
+  const [d,ms]=MENU[di];const m=ms.find(x=>x[0]===k);if(!m)return"";const[,txt]=m;
+  const can=!txt.startsWith("各自")&&!txt.startsWith("外食");
+  return `<div class="mbox"><div>${esc(txt)}</div>${can?`<a class="sbtn sm" href="${SHEET}#gid=1" target="_blank" rel="noopener">変更を提案</a>`:""}</div>`;
+}
+
+/* cleaning (表示のみ。チェックはスプレッドシート) */
+function renderClean(){
+  let h=`<tr><th>日付</th>${TASKS.map(t=>`<th>${t}</th>`).join("")}</tr>`;
+  CLEAN.forEach(([d,...r])=>{h+=`<tr><td>${d}</td>${[0,1,2].map(j=>`<td class="cell"><b>${r[j]}班</b></td>`).join("")}</tr>`;
+    if(r[3])h+=`<tr class="all"><td colspan="4">${esc(r[3])}</td></tr>`});
+  $("cleanTbl").innerHTML=h;
+}
+
+/* shopping (表示のみ。チェックはスプレッドシート) */
+function renderShop(){
+  const g={"①12/25":[],"②12/28":[]};SHOP.forEach(s=>g[s[0]].push(s));
+  $("shopList").innerHTML=Object.entries(g).map(([k,items])=>`<div class="box shopg"><h3><span>買い出し${k}</span><span class="muted">${items.length}品</span></h3>${items.map(s=>
+      `<div class="it" style="grid-template-columns:1fr auto"><span><span class="n">${esc(s[2])}</span><br><span class="u">${esc(s[5])}</span></span><span class="q">${s[3]}${esc(s[4])}</span></div>`).join("")}</div>`).join("");
+}
+
+/* packing (per viewer) */
+const PACK=[["練習",["練習着（3〜4組）、防寒着、ウインドブレーカー","ランニングシューズ、スパイク（必要な人）","手袋、ネックウォーマー、帽子","水筒、タオル","投擲：自分の用具（シューズ・ベルト・テーピングなど）","練習ノート、筆記用具"]],["生活",["着替え、下着（5泊分）、部屋着","歯ブラシ、洗面用具、バスタオル","エプロン、三角巾（調理用）","洗濯ネット、洗濯物を入れる袋、コインランドリー用の小銭","保険証のコピー、常備薬（飲んでいる人）","学習道具（宿題など）","スマートフォンと充電器","小遣い"]],["初日",["12/25の昼の弁当","朝に測った体温"]]];
+let pk={};try{pk=JSON.parse(localStorage.getItem("camp-pack")||"{}")||{}}catch(e){}
+function renderPack(){$("packList").innerHTML=PACK.map(([g,items],gi)=>`<h4>${g}</h4>`+items.map((t,i)=>{const k=gi+"_"+i;return `<label class="pk${pk[k]?" on":""}"><input type="checkbox" data-pk="${k}"${pk[k]?" checked":""}><span>${esc(t)}</span></label>`}).join("")).join("")}
+$("packList").addEventListener("change",e=>{const c=e.target.closest("input[data-pk]");if(!c)return;pk[c.dataset.pk]=c.checked;try{localStorage.setItem("camp-pack",JSON.stringify(pk))}catch(x){}renderPack()});
+renderPack();
+
+route();renderSched();renderClean();renderShop();
+</script>
+</body>
+</html>
